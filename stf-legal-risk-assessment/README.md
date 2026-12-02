@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// リスクスコア計算（データベース不要）
+// リスクスコア計算 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -60,7 +60,7 @@ d6e_execute_workflow({
   },
 });
 
-// リスクマトリクス生成（データベース不要）
+// リスクマトリクス生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -68,7 +68,7 @@ d6e_execute_workflow({
   },
 });
 
-// フルリスク評価（データベース不要）
+// フルリスク評価 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -101,7 +101,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### リスクスコア計算（データベース不要）
+### リスクスコア計算 (データベース不要)
 
 **入力**:
 
@@ -139,7 +139,7 @@ d6e_execute_workflow({
 }
 ```
 
-### エスカレーション推奨（データベース不要）
+### エスカレーション推奨 (データベース不要)
 
 **入力**:
 
@@ -171,7 +171,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで法的リスク評価を行うDockerスキルを使用してください。
@@ -179,7 +179,7 @@ D6Eで法的リスク評価を行うDockerスキルを使用してください�
 Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "legal-risk-assessment"）
+1. d6e_create_stf でSTFを作成 (name: "legal-risk-assessment")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-legal-risk-assessment:latest\"}"
@@ -187,12 +187,12 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "assess_risk": フルリスク評価（risk_data必須）
-- "calculate_risk_score": リスクスコア計算（severity, likelihood必須、各1-5）
-- "generate_risk_memo": リスク評価メモ生成（assessment_data必須）
-- "create_risk_register_entry": リスクレジスター登録（risk_data必須）
-- "get_escalation_recommendation": エスカレーション推奨（risk_level必須）
-- "generate_risk_matrix": リスクマトリクス生成（パラメータ不要）
+- "assess_risk": フルリスク評価 (risk_data必須)
+- "calculate_risk_score": リスクスコア計算 (severity, likelihood必須、各1-5)
+- "generate_risk_memo": リスク評価メモ生成 (assessment_data必須)
+- "create_risk_register_entry": リスクレジスター登録 (risk_data必須)
+- "get_escalation_recommendation": エスカレーション推奨 (risk_level必須)
+- "generate_risk_matrix": リスクマトリクス生成 (パラメータ不要)
 
 まずはリスクスコア計算で動作確認してください。
 ```
@@ -216,7 +216,7 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
   - mitigating_factors: ["ベンダーはSOC 2認定済み"]
 
 結果には以下を含めてください:
-- リスクスコアと分類（GREEN/YELLOW/ORANGE/RED）
+- リスクスコアと分類 (GREEN/YELLOW/ORANGE/RED)
 - 推奨アクション
 - エスカレーションガイダンス
 - 緩和オプション
@@ -232,7 +232,7 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 | 10-15  | ORANGE | High Risk    | 高    |
 | 16-25  | RED    | Critical Risk| 極めて高 |
 
-## 重大度スケール（Severity 1-5）
+## 重大度スケール (Severity 1-5)
 
 | レベル | ラベル     | 説明                                           |
 | ------ | ---------- | ---------------------------------------------- |
@@ -250,7 +250,7 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 
 ### エスカレーションが必要かどうか判断したい
 
-`get_escalation_recommendation` にリスクレベル（GREEN/YELLOW/ORANGE/RED）を渡すと、エスカレーション先、外部弁護士の必要性、レビュー頻度が取得できます。
+`get_escalation_recommendation` にリスクレベル (GREEN/YELLOW/ORANGE/RED) を渡すと、エスカレーション先、外部弁護士の必要性、レビュー頻度が取得できます。
 
 ## ローカルでのビルドとテスト
 
@@ -258,7 +258,7 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 # ビルド
 docker build -t stf-legal-risk-assessment:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

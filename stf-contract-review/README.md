@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// 逸脱分類（データベース不要）
+// 逸脱分類 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -60,7 +60,7 @@ d6e_execute_workflow({
   },
 });
 
-// レッドライン生成（データベース不要）
+// レッドライン生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -72,7 +72,7 @@ d6e_execute_workflow({
   },
 });
 
-// フル契約レビュー（データベース不要）
+// フル契約レビュー (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -110,7 +110,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### 逸脱分類（データベース不要）
+### 逸脱分類 (データベース不要)
 
 **入力**:
 
@@ -141,7 +141,7 @@ d6e_execute_workflow({
 }
 ```
 
-### レッドライン生成（データベース不要）
+### レッドライン生成 (データベース不要)
 
 **入力**:
 
@@ -175,7 +175,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで契約書レビューを行うDockerスキルを使用してください。
@@ -183,7 +183,7 @@ D6Eで契約書レビューを行うDockerスキルを使用してください�
 Docker Image: ghcr.io/d6e-ai/stf-contract-review:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "contract-review"）
+1. d6e_create_stf でSTFを作成 (name: "contract-review")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-contract-review:latest\"}"
@@ -191,11 +191,11 @@ Docker Image: ghcr.io/d6e-ai/stf-contract-review:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "review_contract": フル契約レビュー（contract_data必須）
-- "analyze_clause": 特定条項の分析（clause_type, clause_details必須）
-- "generate_redline": レッドライン生成（clause_type, current_language, issue_description必須）
-- "classify_deviation": 逸脱の重大度分類（clause_type, deviation_type必須）
-- "generate_review_summary": レビューサマリー生成（deviations, contract_data必須）
+- "review_contract": フル契約レビュー (contract_data必須)
+- "analyze_clause": 特定条項の分析 (clause_type, clause_details必須)
+- "generate_redline": レッドライン生成 (clause_type, current_language, issue_description必須)
+- "classify_deviation": 逸脱の重大度分類 (clause_type, deviation_type必須)
+- "generate_review_summary": レビューサマリー生成 (deviations, contract_data必須)
 
 まずは逸脱分類で動作確認してください。
 ```
@@ -225,9 +225,9 @@ SaaSベンダー契約のレビューを行ってください。
       - has_dpa: false
 
 結果には以下を含めてください:
-- 全体のリスク分類（GREEN/YELLOW/RED）
+- 全体のリスク分類 (GREEN/YELLOW/RED)
 - 各条項の逸脱一覧
-- 交渉優先順位（Tier 1 必須/Tier 2 推奨/Tier 3 任意）
+- 交渉優先順位 (Tier 1 必須/Tier 2 推奨/Tier 3 任意)
 - レッドライン提案
 ```
 
@@ -261,7 +261,7 @@ SaaSベンダー契約のレビューを行ってください。
 # ビルド
 docker build -t stf-contract-review:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

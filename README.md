@@ -10,12 +10,12 @@
 | --- | --- | --- |
 | NDA Triage | ghcr.io/d6e-ai/stf-nda-triage:latest | NDA スクリーニング・GREEN/YELLOW/RED 分類 |
 | Contract Review | ghcr.io/d6e-ai/stf-contract-review:latest | 契約書レビュー・逸脱検出・レッドライン生成 |
-| Legal Risk Assessment | ghcr.io/d6e-ai/stf-legal-risk-assessment:latest | リスク評価（重大度×可能性マトリクス） |
+| Legal Risk Assessment | ghcr.io/d6e-ai/stf-legal-risk-assessment:latest | リスク評価 (重大度×可能性マトリクス) |
 | Compliance | ghcr.io/d6e-ai/stf-compliance:latest | プライバシー規制対応・DPA レビュー・DSR 処理 |
 | Canned Responses | ghcr.io/d6e-ai/stf-canned-responses:latest | 法的問い合わせテンプレート応答生成 |
 | Meeting Briefing | ghcr.io/d6e-ai/stf-meeting-briefing:latest | 会議ブリーフィング・アクションアイテム追跡 |
 
-## クイックスタート（LLM/AI エージェント向け）
+## クイックスタート (LLM/AI エージェント向け)
 
 ### ステップ 1: STF の作成
 
@@ -69,7 +69,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### NDA をトリアージする（データベース不要）
+### NDA をトリアージする (データベース不要)
 
 ```
 NDAのトリアージを行ってください。
@@ -87,11 +87,11 @@ Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
     problematic_provisions: []
 
 手順:
-1. STF作成（runtime: "docker"）
+1. STF作成 (runtime: "docker")
 2. ワークフロー実行
 ```
 
-### 契約書のリスクレベルを評価する（データベース不要）
+### 契約書のリスクレベルを評価する (データベース不要)
 
 ```
 契約書の条項を分析してリスクレベルを評価してください。
@@ -114,7 +114,7 @@ Docker Image: ghcr.io/d6e-ai/stf-contract-review:latest
         has_dpa: false
 ```
 
-### リスク評価マトリクスを生成する（データベース不要）
+### リスク評価マトリクスを生成する (データベース不要)
 
 ```
 法的リスク評価マトリクスを生成してください。
@@ -125,7 +125,7 @@ Docker Image: ghcr.io/d6e-ai/stf-legal-risk-assessment:latest
 このOperationはパラメータ不要で動作します。
 ```
 
-### DPA レビューチェックリストを生成する（データベース不要）
+### DPA レビューチェックリストを生成する (データベース不要)
 
 ```
 DPAレビュー用のチェックリストを生成してください。
@@ -135,7 +135,7 @@ Docker Image: ghcr.io/d6e-ai/stf-compliance:latest
 パラメータ: include_transfers: true
 ```
 
-### テンプレート応答を生成する（データベース不要）
+### テンプレート応答を生成する (データベース不要)
 
 ```
 データ主体リクエストの受領確認メールを生成してください。
@@ -157,7 +157,7 @@ Docker Image: ghcr.io/d6e-ai/stf-canned-responses:latest
     sender_title: "Data Protection Officer"
 ```
 
-### 会議のブリーフィングを準備する（データベース不要）
+### 会議のブリーフィングを準備する (データベース不要)
 
 ```
 契約交渉の会議ブリーフィングを生成してください。
@@ -208,7 +208,7 @@ d6e-docker-stf-legal/
 ├── scripts/
 │   └── build-all.sh                 # 一括ビルドスクリプト
 └── .github/workflows/
-    └── docker-publish.yml           # CI/CD（ghcr.io公開）
+    └── docker-publish.yml           # CI/CD (ghcr.io公開)
 ```
 
 ## 各 STF の操作一覧
@@ -289,7 +289,7 @@ docker build -t stf-nda-triage:latest .
 ## テスト
 
 ```bash
-# NDAチェックリスト生成（データベース不要）
+# NDAチェックリスト生成 (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",
@@ -303,7 +303,7 @@ echo '{
   "sources": {}
 }' | docker run --rm -i stf-nda-triage:latest
 
-# リスクスコア計算（データベース不要）
+# リスクスコア計算 (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",
@@ -318,7 +318,7 @@ echo '{
   "sources": {}
 }' | docker run --rm -i stf-legal-risk-assessment:latest
 
-# DPAチェックリスト生成（データベース不要）
+# DPAチェックリスト生成 (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",
