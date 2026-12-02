@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// DPAチェックリスト生成（データベース不要）
+// DPAチェックリスト生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -58,7 +58,7 @@ d6e_execute_workflow({
   },
 });
 
-// 規制概要取得（データベース不要）
+// 規制概要取得 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -67,7 +67,7 @@ d6e_execute_workflow({
   },
 });
 
-// DSRタイムライン計算（データベース不要）
+// DSRタイムライン計算 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -77,7 +77,7 @@ d6e_execute_workflow({
   },
 });
 
-// DSR処理（データベース不要）
+// DSR処理 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -106,7 +106,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### DPAチェックリスト生成（データベース不要）
+### DPAチェックリスト生成 (データベース不要)
 
 **入力**:
 
@@ -159,7 +159,7 @@ d6e_execute_workflow({
 }
 ```
 
-### 回答期限タイムライン計算（データベース不要）
+### 回答期限タイムライン計算 (データベース不要)
 
 **入力**:
 
@@ -197,7 +197,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eでプライバシーコンプライアンスを行うDockerスキルを使用してください。
@@ -205,7 +205,7 @@ D6Eでプライバシーコンプライアンスを行うDockerスキルを使�
 Docker Image: ghcr.io/d6e-ai/stf-compliance:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "compliance"）
+1. d6e_create_stf でSTFを作成 (name: "compliance")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-compliance:latest\"}"
@@ -213,12 +213,12 @@ Docker Image: ghcr.io/d6e-ai/stf-compliance:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "review_dpa": DPAレビュー（dpa_data必須）
-- "process_dsr": DSR処理（dsr_data必須）
-- "get_response_timeline": 回答期限計算（regulation, date_received必須）
-- "check_exemptions": DSR免除事由チェック（dsr_data必須）
-- "generate_dpa_checklist": DPAチェックリスト生成（include_transfersオプション）
-- "get_regulation_overview": 規制概要取得（regulation必須）
+- "review_dpa": DPAレビュー (dpa_data必須)
+- "process_dsr": DSR処理 (dsr_data必須)
+- "get_response_timeline": 回答期限計算 (regulation, date_received必須)
+- "check_exemptions": DSR免除事由チェック (dsr_data必須)
+- "generate_dpa_checklist": DPAチェックリスト生成 (include_transfersオプション)
+- "get_regulation_overview": 規制概要取得 (regulation必須)
 
 まずはDPAチェックリスト生成で動作確認してください。
 ```
@@ -265,7 +265,7 @@ GDPRに基づくデータアクセスリクエストを処理してください�
 
 ### DSRにエスカレーションが必要な場合
 
-`process_dsr` の結果で `has_escalation_triggers: true` の場合、`escalation_triggers` に記載されたトリガー（未成年、訴訟保留中のデータ等）を確認し、適切なカウンセルへ報告してください。
+`process_dsr` の結果で `has_escalation_triggers: true` の場合、`escalation_triggers` に記載されたトリガー (未成年、訴訟保留中のデータ等) を確認し、適切なカウンセルへ報告してください。
 
 ## ローカルでのビルドとテスト
 
@@ -273,7 +273,7 @@ GDPRに基づくデータアクセスリクエストを処理してください�
 # ビルド
 docker build -t stf-compliance:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

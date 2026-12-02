@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// 会議準備チェックリスト取得（データベース不要）
+// 会議準備チェックリスト取得 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -59,7 +59,7 @@ d6e_execute_workflow({
   },
 });
 
-// 会議ブリーフィング生成（データベース不要）
+// 会議ブリーフィング生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -89,7 +89,7 @@ d6e_execute_workflow({
   },
 });
 
-// アクションアイテム作成（データベース不要）
+// アクションアイテム作成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -130,7 +130,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### 会議準備チェックリスト取得（データベース不要）
+### 会議準備チェックリスト取得 (データベース不要)
 
 **入力**:
 
@@ -172,7 +172,7 @@ d6e_execute_workflow({
 }
 ```
 
-### アクションアイテム作成（データベース不要）
+### アクションアイテム作成 (データベース不要)
 
 **入力**:
 
@@ -234,7 +234,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで会議ブリーフィング管理を行うDockerスキルを使用してください。
@@ -242,7 +242,7 @@ D6Eで会議ブリーフィング管理を行うDockerスキルを使用して�
 Docker Image: ghcr.io/d6e-ai/stf-meeting-briefing:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "meeting-briefing"）
+1. d6e_create_stf でSTFを作成 (name: "meeting-briefing")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-meeting-briefing:latest\"}"
@@ -250,11 +250,11 @@ Docker Image: ghcr.io/d6e-ai/stf-meeting-briefing:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "generate_briefing": 会議ブリーフィング生成（meeting_data必須）
-- "create_action_items": アクションアイテム作成（action_data必須）
-- "get_meeting_prep_checklist": 準備チェックリスト取得（meeting_type必須）
-- "track_action_items": アクションアイテム追跡（tracking_data必須）
-- "generate_follow_up": フォローアップ生成（follow_up_data必須）
+- "generate_briefing": 会議ブリーフィング生成 (meeting_data必須)
+- "create_action_items": アクションアイテム作成 (action_data必須)
+- "get_meeting_prep_checklist": 準備チェックリスト取得 (meeting_type必須)
+- "track_action_items": アクションアイテム追跡 (tracking_data必須)
+- "generate_follow_up": フォローアップ生成 (follow_up_data必須)
 
 まずは会議準備チェックリスト取得で動作確認してください。
 ```
@@ -309,7 +309,7 @@ Docker Image: ghcr.io/d6e-ai/stf-meeting-briefing:latest
 
 ### アクションアイテムのステータスを更新したい
 
-`track_action_items` 操作を使用して、`action_id` と `new_status`（Open, In Progress, Completed, Overdue, Cancelled）を指定してステータスを更新できます。
+`track_action_items` 操作を使用して、`action_id` と `new_status` (Open, In Progress, Completed, Overdue, Cancelled) を指定してステータスを更新できます。
 
 ## ローカルでのビルドとテスト
 
@@ -317,7 +317,7 @@ Docker Image: ghcr.io/d6e-ai/stf-meeting-briefing:latest
 # ビルド
 docker build -t stf-meeting-briefing:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

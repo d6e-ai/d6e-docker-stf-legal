@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// テンプレート一覧取得（データベース不要）
+// テンプレート一覧取得 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -58,7 +58,7 @@ d6e_execute_workflow({
   },
 });
 
-// エスカレーションチェック（データベース不要）
+// エスカレーションチェック (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -68,7 +68,7 @@ d6e_execute_workflow({
   },
 });
 
-// テンプレート応答生成（データベース不要）
+// テンプレート応答生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -102,7 +102,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### テンプレート一覧取得（データベース不要）
+### テンプレート一覧取得 (データベース不要)
 
 **入力**:
 
@@ -172,7 +172,7 @@ d6e_execute_workflow({
 }
 ```
 
-### エスカレーションチェック（データベース不要）
+### エスカレーションチェック (データベース不要)
 
 **入力**:
 
@@ -210,7 +210,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで法的テンプレート応答を管理するDockerスキルを使用してください。
@@ -218,7 +218,7 @@ D6Eで法的テンプレート応答を管理するDockerスキルを使用し�
 Docker Image: ghcr.io/d6e-ai/stf-canned-responses:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "canned-responses"）
+1. d6e_create_stf でSTFを作成 (name: "canned-responses")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-canned-responses:latest\"}"
@@ -226,11 +226,11 @@ Docker Image: ghcr.io/d6e-ai/stf-canned-responses:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "generate_response": テンプレート応答生成（category, sub_category, variables必須）
-- "check_escalation": エスカレーションチェック（category, triggers必須）
-- "list_templates": テンプレート一覧取得（categoryオプション）
-- "create_template": 新規テンプレート作成（template_data必須）
-- "customize_response": 応答のカスタマイズ（response_body, customizations必須）
+- "generate_response": テンプレート応答生成 (category, sub_category, variables必須)
+- "check_escalation": エスカレーションチェック (category, triggers必須)
+- "list_templates": テンプレート一覧取得 (categoryオプション)
+- "create_template": 新規テンプレート作成 (template_data必須)
+- "customize_response": 応答のカスタマイズ (response_body, customizations必須)
 
 まずはテンプレート一覧取得で動作確認してください。
 ```
@@ -281,7 +281,7 @@ Docker Image: ghcr.io/d6e-ai/stf-canned-responses:latest
 
 ### 常にエスカレーションが必要なカテゴリ
 
-`subpoena`（召喚状）カテゴリは常にカウンセルレビューが必要です。テンプレート応答はあくまでドラフトであり、必ず法務担当者のレビューを経てから送付してください。
+`subpoena` (召喚状) カテゴリは常にカウンセルレビューが必要です。テンプレート応答はあくまでドラフトであり、必ず法務担当者のレビューを経てから送付してください。
 
 ## ローカルでのビルドとテスト
 
@@ -289,7 +289,7 @@ Docker Image: ghcr.io/d6e-ai/stf-canned-responses:latest
 # ビルド
 docker build -t stf-canned-responses:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

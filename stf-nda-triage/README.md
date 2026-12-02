@@ -1,6 +1,6 @@
 # D6E NDA Triage STF
 
-NDAスクリーニング・リスク分類（GREEN/YELLOW/RED）を行う Docker STF です。
+NDAスクリーニング・リスク分類 (GREEN/YELLOW/RED) を行う Docker STF です。
 
 **Docker Image**: `ghcr.io/d6e-ai/stf-nda-triage:latest`
 
@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// NDAチェックリスト生成（データベース不要）
+// NDAチェックリスト生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -59,7 +59,7 @@ d6e_execute_workflow({
   },
 });
 
-// NDAトリアージ（データベース不要）
+// NDAトリアージ (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -83,7 +83,7 @@ d6e_execute_workflow({
   },
 });
 
-// ルーティング推奨（データベース不要）
+// ルーティング推奨 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -104,7 +104,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### NDAチェックリスト生成（データベース不要）
+### NDAチェックリスト生成 (データベース不要)
 
 **入力**:
 
@@ -158,7 +158,7 @@ d6e_execute_workflow({
 }
 ```
 
-### ルーティング推奨（データベース不要）
+### ルーティング推奨 (データベース不要)
 
 **入力**:
 
@@ -189,7 +189,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6EでNDAトリアージを行うDockerスキルを使用してください。
@@ -197,7 +197,7 @@ D6EでNDAトリアージを行うDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "nda-triage"）
+1. d6e_create_stf でSTFを作成 (name: "nda-triage")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-nda-triage:latest\"}"
@@ -205,10 +205,10 @@ Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "triage_nda": NDA全体のトリアージ評価（nda_data必須）
-- "check_clause": 特定条項チェック（clause_type, clause_data必須）
-- "get_routing_recommendation": ルーティング推奨（classification必須）
-- "generate_checklist": チェックリスト生成（nda_typeオプション）
+- "triage_nda": NDA全体のトリアージ評価 (nda_data必須)
+- "check_clause": 特定条項チェック (clause_type, clause_data必須)
+- "get_routing_recommendation": ルーティング推奨 (classification必須)
+- "generate_checklist": チェックリスト生成 (nda_typeオプション)
 
 まずはチェックリスト生成で動作確認してください。
 ```
@@ -236,7 +236,7 @@ Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
 結果には以下を含めてください:
 - GREEN/YELLOW/REDの分類
 - 検出された問題点
-- ルーティング推奨（誰がレビューすべきか）
+- ルーティング推奨 (誰がレビューすべきか)
 ```
 
 ## NDA分類基準
@@ -251,11 +251,11 @@ Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
 
 ### NDAが RED に分類された
 
-`triage_nda` の結果で `issues.red` に記載された問題を確認し、`get_routing_recommendation` で適切なルーティング先を取得してください。カウンターNDA（自社標準フォーム）の送付を検討してください。
+`triage_nda` の結果で `issues.red` に記載された問題を確認し、`get_routing_recommendation` で適切なルーティング先を取得してください。カウンターNDA (自社標準フォーム) の送付を検討してください。
 
 ### 特定の条項だけをチェックしたい
 
-`check_clause` 操作を使用して、特定の条項タイプ（`term`, `carveouts`, `governing_law` 等）を個別にチェックできます。
+`check_clause` 操作を使用して、特定の条項タイプ (`term`, `carveouts`, `governing_law` 等) を個別にチェックできます。
 
 ## ローカルでのビルドとテスト
 
@@ -263,7 +263,7 @@ Docker Image: ghcr.io/d6e-ai/stf-nda-triage:latest
 # ビルド
 docker build -t stf-nda-triage:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",
